@@ -52,7 +52,7 @@
       "title": "DISHARI",
       "title_bn": "দিশারী",
       "description": "Our team's proposal for the NASA International Space Apps Challenge 2026 on planning safer space missions with physics-based checks.",
-      "description_bn": "NASA International Space Apps Challenge 2026-এর জন্য আমাদের দলের প্রস্তাব — physics-based checks দিয়ে নিরাপদ মহাকাশ মিশন পরিকল্পনা।",
+      "description_bn": "NASA International Space Apps Challenge 2026-এর জন্য আমাদের দলের প্রস্তাব: physics-based checks দিয়ে নিরাপদ মহাকাশ মিশন পরিকল্পনা।",
       "status": "NASA Space Apps 2026"
     },
     {
@@ -102,8 +102,8 @@
       "linkText_bn": "গিটহাবে দেখুন"
     },
     {
-      "title": "DocSafe — Hospital Emergency Alarm System",
-      "title_bn": "DocSafe — হাসপাতাল জরুরি অ্যালার্ম সিস্টেম",
+      "title": "DocSafe: Hospital Emergency Alarm System",
+      "title_bn": "DocSafe: হাসপাতাল জরুরি অ্যালার্ম সিস্টেম",
       "description": "Prototype of a networked hospital call system using ESP32, OLED displays, call buttons, MQTT/TLS, FastAPI, and PostgreSQL.",
       "description_bn": "ESP32, OLED display, call button, MQTT/TLS, FastAPI ও PostgreSQL দিয়ে তৈরি networked hospital call system-এর prototype।",
       "status": "Prototype"
@@ -193,7 +193,7 @@
       "Alongside research, I want to build free, open tools and write explanations that students outside big universities can actually use."
     ],
     "paragraphs_bn": [
-      "আমি জ্যোতির্পদার্থবিদ্যা পড়তে চাই — পর্যবেক্ষণ, data ও modelling দিয়ে তারা ও মহাবিশ্ব সম্পর্কে প্রশ্নের উত্তর খুঁজতে।",
+      "আমি জ্যোতির্পদার্থবিদ্যা পড়তে চাই: পর্যবেক্ষণ, data ও modelling দিয়ে তারা ও মহাবিশ্ব সম্পর্কে প্রশ্নের উত্তর খুঁজতে।",
       "গবেষণার পাশাপাশি আমি বিনামূল্যের open tools বানাতে এবং বড় বিশ্ববিদ্যালয়ের বাইরের শিক্ষার্থীদের কাজে লাগে এমন ব্যাখ্যা লিখতে চাই।"
     ]
   },

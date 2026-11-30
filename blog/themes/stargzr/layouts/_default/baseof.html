@@ -32,7 +32,7 @@
   {{- end }}
   {{- if or (not $ogimg) (in $ogimg "<") }}{{ $ogimg = $ogDefault }}{{ end }}
   {{- $ogimgURL := $ogimg | absURL }}
-  {{- $ogimgAlt := cond .IsHome (printf "%s — %s" .Site.Title .Site.Params.description) .Title }}
+  {{- $ogimgAlt := cond .IsHome (printf "%s: %s" .Site.Title .Site.Params.description) .Title }}
   {{- $ogTitle := cond .IsHome .Site.Title (printf "%s | %s" .Title .Site.Title) }}
   <meta name="description" content="{{ $desc }}">
   {{- if eq .Layout "search" }}<meta name="robots" content="noindex">{{ end }}

@@ -492,7 +492,7 @@ footer p {
   border-color: var(--card-hover-border);
 }
 
-/* NAV BREAKPOINT: 1280px — bottom bar below it, vertical rail at/above it.
+/* NAV BREAKPOINT: 1280px: bottom bar below it, vertical rail at/above it.
    Change the min-width query below together with nothing else. */
 .dotnav {
   position: fixed;

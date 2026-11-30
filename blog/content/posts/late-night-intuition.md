@@ -17,7 +17,7 @@ originalLang: "bn"
 
 <p>আলাপচারিতার এই পর্যায়ে একটা কথা মাথায় আসলো।</p>
 
-<figure class="post-figure"><img src="/blog/images/late-night-intuition-handwritten-graph1.jpg" alt="Hand-drawn spacetime diagram: a friend at rest traces a vertical worldline while the traveller's worldline tilts toward the light cone" loading="lazy"><figcaption>Worldlines in Spacetime — Graph 1</figcaption></figure>
+<figure class="post-figure"><img src="/blog/images/late-night-intuition-handwritten-graph1.jpg" alt="Hand-drawn spacetime diagram: a friend at rest traces a vertical worldline while the traveller's worldline tilts toward the light cone" loading="lazy"><figcaption>Worldlines in Spacetime: Graph 1</figcaption></figure>
 
 <p>এই গ্রাফে, আমার বন্ধুকে স্থির ধরে নিলে সে x অক্ষের সমান্তরালে একটা সঞ্চারপথ তৈরি করছে। আর আমি, যেহেতু অনেক বেগে যাচ্ছি, আমার ঢালটা ধনাত্মক হচ্ছে।<br>কোন অক্ষে কোন রাশি রেখেছি, ঠাহর করে উঠতে পারছিনা। তবে, কিছু একটা তো মনে হচ্ছিলো যে তৈরি হচ্ছে!!!</p>
 
@@ -25,7 +25,7 @@ originalLang: "bn"
 
 <p>তার উত্তর এলো:<br>"Yes! You've basically just invented spacetime diagrams (Minkowski diagrams) yourself. That's exactly the right intuition. "<br>আরও বললো, আমার সেটআপ নাকি ঠিকঠাকই আছে। কিছু ভুলও করেছি, যেমন সঞ্চারপথের দৈর্ঘ্যকে বয়সের পার্থক্য মেনে নিয়ে, 'বড় দৈর্ঘ্য = বেশি বয়স' ধরে ফেলেছি। স্পেসটাইমে নাকি একটা সরলরেখা দিয়ে সবচেয়ে দীর্ঘ প্রপার টাইমকে বোঝায়! কিছুটা মাথার ওপর দিয়ে গেলো, আমি তো ইউক্লিডের জ্যামিতির বাইরে বেশিকিছু পারিনা।<br>আগের 2D গ্রাফটাকে যদি 3D বানাই,</p>
 
-<figure class="post-figure"><img src="/blog/images/late-night-intuition-handwritten-graph2.jpg" alt="Hand-drawn attempt at imagining the 2D spacetime intuition as a 3D projection" loading="lazy"><figcaption>2D spacetime intuition imagined as a 3D projection — Graph 2</figcaption></figure>
+<figure class="post-figure"><img src="/blog/images/late-night-intuition-handwritten-graph2.jpg" alt="Hand-drawn attempt at imagining the 2D spacetime intuition as a 3D projection" loading="lazy"><figcaption>2D spacetime intuition imagined as a 3D projection: Graph 2</figcaption></figure>
 
 <p>এতোকিছু লেখলাম, কারণ আমি আনন্দিত। নিজে থেকে Minkowski diagram এর আইডিয়া বের করতে পারাটা কতখানি কাজের কাজ, জানিনা। তারমধ্যে, আমার আইডিয়াতে গলদ ছিলো।<br>যাইহোক, বোধহয় ঠিক পথেই আছি। ঠিক Intuition গুলাই মাথায় আসতেছে। এগেইন, 'বোধহয়'। There's a long way to go!<br>এই কথা ভেবেই খুব খুশি লাগতেছে। কোথায় যেন পড়েছিলাম, মানুষ তার আনন্দকে সবার সাথে ভাগাভাতি করতে পছন্দ করে। আমি আমার আনন্দ পাঠকের সাথে ভাগ করতে চাই। তাই লিখছি।</p>
 

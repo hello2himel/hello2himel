@@ -16,4 +16,4 @@ originalLang: "en"
 
 <p>Yet still,<br>you climb.</p>
 
-<p>—<br>'Held Back'<br>August 8, 2026<br>1:43 AM</p>
+<p>'Held Back'<br>August 8, 2026<br>1:43 AM</p>

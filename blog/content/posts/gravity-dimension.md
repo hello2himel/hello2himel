@@ -1,5 +1,5 @@
 ---
-title: "9.8 m/s² — অজানা ডাইমেনশন?"
+title: "9.8 m/s²: অজানা ডাইমেনশন?"
 date: 2025-12-24T00:00:00+06:00
 author: "Himel Das"
 tags: ["Physics", "Humor"]
