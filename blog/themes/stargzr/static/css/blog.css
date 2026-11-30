@@ -202,11 +202,11 @@ a {
 
 /* Lede on the contents page */
 .home-intro {
-  margin: 2rem 0 0;
-  font-size: 1.05rem;
+  margin: 2.2rem 0 0;
+  font-size: 1.12rem;
   line-height: 1.7;
-  opacity: 0.65;
-  max-width: 30rem;
+  opacity: 0.68;
+  max-width: 34rem;
 }
 
 /* Small chapter label, no rule under it */
