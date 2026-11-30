@@ -873,3 +873,37 @@ a:hover {
     display: none !important;
   }
 }
+
+/* Article figures and tables */
+.post-content figure {
+  margin: 1.6rem 0;
+}
+
+.post-content figcaption {
+  margin-top: .55rem;
+  font-size: .82rem;
+  line-height: 1.55;
+  opacity: .72;
+}
+
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+.post-content th,
+.post-content td {
+  border: 1px solid var(--border-color);
+  padding: .5rem .65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-content th {
+  background: var(--card-bg);
+  font-weight: 600;
+  white-space: nowrap;
+}
