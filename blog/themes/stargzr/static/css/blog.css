@@ -729,7 +729,7 @@ html.inf-scroll .pagination {
 
 /* Attachments: figures, video, long screenshots */
 .post-figure {
-  margin: 0 0 2rem;
+  margin: 1.6rem 0 2rem;
 }
 
 .post-content .post-figure img,
