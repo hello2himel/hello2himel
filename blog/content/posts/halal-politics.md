@@ -1,5 +1,5 @@
 ---
-title: "হালাল আর হারামের রাজনীতি"
+title: "ধর্মের নামে যাচ্ছেতাই"
 date: 2026-10-16T00:00:00+06:00
 author: "Himel Das"
 tags: ["Religion", "Politics"]
