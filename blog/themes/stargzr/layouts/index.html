@@ -10,12 +10,7 @@
   {{ range $paginator.Pages }}
   <li class="feed-item feed-{{ .Type }}">
     {{ if eq .Type "posts" }}
-    {{ $cover := "" }}
-    {{ with findRE `(?is)<img[^>]*\bsrc="([^"]+)"` .Content 1 }}
-      {{ $cover = replaceRE `(?is)^.*?\bsrc="([^"]+)".*$` "$1" (index . 0) }}
-    {{ end }}
     <a class="feed-article" href="{{ .Permalink }}">
-      {{ with $cover }}<img class="feed-image" src="{{ . }}" alt="" loading="lazy">{{ end }}
       <h2 class="feed-title">{{ .Title }}</h2>
       {{ with .Params.summary }}<p class="feed-summary">{{ . }}</p>{{ end }}
       <p class="feed-meta">
