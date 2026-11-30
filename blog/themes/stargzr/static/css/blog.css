@@ -422,6 +422,34 @@ a {
   opacity: 1;
 }
 
+.feed-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  opacity: 0.45;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.feed-share:hover,
+.feed-share.copied {
+  opacity: 1;
+}
+
+.feed-share [class^="ri-"] {
+  font-size: 1em;
+  margin: 0;
+  vertical-align: 0;
+}
+
 .feed-cta [class^="ri-"] {
   transition: transform 0.15s;
 }

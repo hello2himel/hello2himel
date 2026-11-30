@@ -29,6 +29,9 @@
       </p>
     </div>
     {{ end }}
+    <button class="feed-share" type="button" data-url="{{ .Permalink }}" aria-label="Copy link to this {{ if eq .Type "posts" }}article{{ else }}rant{{ end }}">
+      <i class="ri-link" aria-hidden="true"></i><span>Copy link</span>
+    </button>
   </li>
   {{ end }}
 </ul>

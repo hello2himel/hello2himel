@@ -294,5 +294,42 @@
       window.addEventListener('load', maybe);
     })();
   </script>
+  <script>
+    (function() {
+      function copied(btn, label) {
+        var original = label ? label.textContent : '';
+        if (label) label.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          if (label) label.textContent = original;
+          btn.classList.remove('copied');
+        }, 2000);
+      }
+      document.addEventListener('click', function(e) {
+        var btn = e.target.closest ? e.target.closest('.feed-share') : null;
+        if (!btn) return;
+        e.preventDefault();
+        var url = btn.getAttribute('data-url');
+        var label = btn.querySelector('span');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function() { copied(btn, label); }, function() { fallback(btn, label, url); });
+        } else {
+          fallback(btn, label, url);
+        }
+      });
+      function fallback(btn, label, url) {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+        copied(btn, label);
+      }
+    })();
+  </script>
 </body>
 </html>
