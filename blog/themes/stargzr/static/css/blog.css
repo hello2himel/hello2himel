@@ -265,23 +265,18 @@ a {
 }
 
 /* Combined feed: articles and rants, media shown, no truncation */
+/* Entries sit on the page like items in a book: no boxes, one hairline
+   between them, and the text itself carrying the hierarchy. */
 .feed {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
 }
 
 .feed-item {
-  padding: 1.4rem 1.5rem;
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  transition: border-color 0.2s;
+  padding: 1.9rem 0;
 }
 
-.feed-item.feed-posts:hover {
-  border-color: var(--card-hover-border);
+.feed-item + .feed-item {
+  border-top: 1px solid var(--border-color);
 }
 
 .feed-article {
@@ -863,21 +858,14 @@ a {
 /* Rants: a feed of short texts */
 .rants {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
 .rant {
-  padding: 1.3rem 1.5rem;
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  transition: border-color 0.2s;
+  padding: 1.7rem 0;
 }
 
-.rant:hover {
-  border-color: var(--card-hover-border);
+.rant + .rant {
+  border-top: 1px solid var(--border-color);
 }
 
 .rant-text {
@@ -999,9 +987,12 @@ a {
     font-size: 1.55rem;
   }
 
-  .feed-item,
+  .feed-item {
+    padding: 1.5rem 0;
+  }
+
   .rant {
-    padding: 1.15rem 1.15rem;
+    padding: 1.4rem 0;
   }
 
   .post-nav {
