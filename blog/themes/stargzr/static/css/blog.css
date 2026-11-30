@@ -318,6 +318,19 @@ a {
   margin-bottom: 0;
 }
 
+.feed-text a,
+.rant-text a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
+}
+
+.feed-text a:hover,
+.rant-text a:hover {
+  text-decoration-color: var(--text-color);
+}
+
 .feed-text .post-figure {
   margin: 1rem 0 0;
 }
