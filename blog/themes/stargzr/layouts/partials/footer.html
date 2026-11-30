@@ -4,9 +4,6 @@
     <a href="/cv.html"><i class="ri-file-text-line i-before" aria-hidden="true"></i>CV</a>
     <a href="/donate.html"><i class="ri-heart-line i-before" aria-hidden="true"></i>Donate</a>
     <a href="https://github.com/hello2himel" target="_blank" rel="noopener"><i class="ri-github-fill i-before" aria-hidden="true"></i>GitHub</a>
-    {{- with .Site.Home.OutputFormats.Get "RSS" }}
-    <a href="{{ .Permalink }}"><i class="ri-rss-line i-before" aria-hidden="true"></i>RSS</a>
-    {{- end }}
   </nav>
   <p>&copy; {{ now.Year }} {{ .Site.Params.author }}</p>
 </footer>
