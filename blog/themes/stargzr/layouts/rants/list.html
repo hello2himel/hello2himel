@@ -5,7 +5,7 @@
 {{ $rants := .Pages.ByDate.Reverse }}
 {{ if $rants }}
 {{ $paginator := .Paginate $rants 20 }}
-<ul class="rants">
+<ul class="rants" id="feed" data-infinite data-next="{{ with $paginator.Next }}{{ .URL }}{{ end }}">
   {{ range $paginator.Pages }}
   <li class="rant">
     <div class="rant-text">{{ .Content }}</div>
@@ -14,6 +14,9 @@
   {{ end }}
 </ul>
 {{ end }}
+
+<div class="feed-sentinel" id="feed-sentinel" aria-hidden="true"></div>
+<p class="feed-status" id="feed-status" role="status" aria-live="polite"></p>
 
 {{ partial "pagination.html" . }}
 {{ end }}

@@ -6,7 +6,7 @@
 
 {{ if $paginator.Pages }}
 <h1 class="section-title">Contents</h1>
-<ul class="feed">
+<ul class="feed" id="feed" data-infinite data-next="{{ with $paginator.Next }}{{ .URL }}{{ end }}">
   {{ range $paginator.Pages }}
   <li class="feed-item feed-{{ .Type }}">
     {{ if eq .Type "posts" }}
@@ -38,6 +38,9 @@
   {{ end }}
 </ul>
 {{ end }}
+
+<div class="feed-sentinel" id="feed-sentinel" aria-hidden="true"></div>
+<p class="feed-status" id="feed-status" role="status" aria-live="polite"></p>
 
 {{ partial "pagination.html" . }}
 {{ end }}
