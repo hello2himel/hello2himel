@@ -1,9 +1,10 @@
-{{- $pages := where .Site.RegularPages "Type" "posts" -}}
+{{- $pages := where .Site.RegularPages "Type" "in" (slice "posts" "rants") -}}
 [
 {{- range $index, $page := $pages }}
 {{- if $index }},{{ end }}
 {
   "title": {{ .Title | jsonify }},
+  "type": {{ .Type | jsonify }},
   "permalink": {{ .Permalink | jsonify }},
   "summary": {{ with .Params.summary }}{{ . | jsonify }}{{ else }}""{{ end }},
   "date": {{ partial "date.html" . | jsonify }},

@@ -41,6 +41,12 @@
       li.className = 'post-entry';
       var a = document.createElement('a');
       a.href = item.permalink;
+      var kind = document.createElement('div');
+      kind.className = 'feed-kind';
+      kind.innerHTML = item.type === 'rants'
+        ? '<i class="ri-chat-3-line" aria-hidden="true"></i>Rant'
+        : '<i class="ri-file-text-line" aria-hidden="true"></i>Article';
+      a.appendChild(kind);
       var title = document.createElement('div');
       title.className = 'post-entry-title';
       title.textContent = item.title || '';

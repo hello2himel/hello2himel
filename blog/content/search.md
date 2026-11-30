@@ -1,6 +1,6 @@
 ---
 title: "Search"
 layout: "search"
-placeholder: "Search posts, topics, and text..."
-summary: "Search every post"
+placeholder: "Search articles, rants, and topics..."
+summary: "Search every article and rant"
 ---
