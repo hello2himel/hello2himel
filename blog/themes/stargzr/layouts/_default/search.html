@@ -1,8 +1,9 @@
 {{ define "main" }}
+{{- $bn := eq .Language.Lang "bn" -}}
 <h1 class="section-title">{{ .Title }}</h1>
 
-<label class="sr-only" for="search-input">{{ .Params.placeholder | default "Search..." }}</label>
-<input type="text" id="search-input" class="search-input" placeholder="{{ .Params.placeholder | default "Search..." }}" autocomplete="off" role="searchbox" aria-label="{{ .Params.placeholder | default "Search..." }}">
+<label class="sr-only" for="search-input">{{ .Params.placeholder | default (cond $bn "খোঁজ করুন" "Search") }}</label>
+<input type="text" id="search-input" class="search-input" placeholder="{{ .Params.placeholder | default (cond $bn "খোঁজ করুন" "Search") }}" autocomplete="off" role="searchbox" aria-label="{{ .Params.placeholder | default (cond $bn "খোঁজ করুন" "Search") }}">
 <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
 <ul class="post-list" id="search-results"></ul>
 
@@ -33,8 +34,8 @@
       return;
     }
     status.textContent = isBn
-      ? matches.length + 'টি ফলাফল।'
-      : matches.length + (matches.length === 1 ? ' result.' : ' results.');
+      ? matches.length + 'টি লেখা।'
+      : matches.length + (matches.length === 1 ? ' piece' : ' pieces') + '.';
     matches.slice(0, 20).forEach(function(item) {
       var li = document.createElement('li');
       li.className = 'post-entry';
@@ -49,6 +50,17 @@
         summary.className = 'post-entry-summary';
         summary.textContent = item.summary;
         a.appendChild(summary);
+      }
+      if (item.date || item.reading) {
+        var meta = document.createElement('div');
+        meta.className = 'post-entry-meta';
+        [item.date, item.reading].forEach(function(v, i) {
+          if (!v) return;
+          var span = document.createElement('span');
+          span.textContent = v;
+          meta.appendChild(span);
+        });
+        a.appendChild(meta);
       }
       li.appendChild(a);
       results.appendChild(li);

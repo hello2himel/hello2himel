@@ -1,4 +1,4 @@
-{{- $pages := where .Site.RegularPages "Kind" "page" -}}
+{{- $pages := where .Site.RegularPages "Type" "posts" -}}
 [
 {{- range $index, $page := $pages }}
 {{- if $index }},{{ end }}
@@ -6,6 +6,8 @@
   "title": {{ .Title | jsonify }},
   "permalink": {{ .Permalink | jsonify }},
   "summary": {{ with .Params.summary }}{{ . | jsonify }}{{ else }}""{{ end }},
+  "date": {{ partial "date.html" . | jsonify }},
+  "reading": {{ partial "readingtime.html" . | jsonify }},
   "content": {{ .Plain | jsonify }},
   "tags": [{{ range $i, $t := .Params.tags }}{{ if $i }},{{ end }}{{ $t | jsonify }}{{ end }}]
 }

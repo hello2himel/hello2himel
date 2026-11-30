@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hello2himel.netlify.app/sitemap.xml
+Sitemap: __SITE_URL__/sitemap.xml

@@ -1,10 +1,12 @@
 {{ define "main" }}
 <h1 class="section-title">{{ .Title }}</h1>
-
 <ul class="tag-list">
   {{ range .Pages }}
   <li class="tag-item">
-    <a href="{{ .Permalink }}">{{ .Title }} <span class="taxonomy-count">({{ len .Pages }})</span></a>
+    <a href="{{ .Permalink }}">
+      <span>{{ .Title }}</span>
+      <span class="taxonomy-count">{{ partial "num.html" (dict "n" (len .Pages) "lang" $.Language.Lang) }}</span>
+    </a>
   </li>
   {{ end }}
 </ul>

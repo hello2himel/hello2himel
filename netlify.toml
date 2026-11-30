@@ -5,6 +5,12 @@
 [build.environment]
   HUGO_VERSION = "0.123.7"
 
+# Old per-language URLs still in the wild: send them to the single-language site.
+[[redirects]]
+  from = "/blog/en/*"
+  to = "/blog/:splat"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

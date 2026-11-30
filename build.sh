@@ -1,24 +1,52 @@
 #!/bin/bash
 set -euo pipefail
+
+# Public origin, in one place. Netlify injects URL (production) and
+# DEPLOY_PRIME_URL (previews); the literal is only a local-build fallback.
+SITE_URL="${URL:-${DEPLOY_PRIME_URL:-https://hello2himel.netlify.app}}"
+export SITE_URL
 # Clean previous output so failed builds never leave stale files
 rm -rf public
 mkdir -p public
 
 # Copy portfolio files to public
 cp -r css js res *.html public/
-cp -f robots.txt sitemap.xml favicon.ico public/ 2>/dev/null || true
+cp -f robots.txt favicon.ico public/ 2>/dev/null || true
 
 # Build Hugo blog and copy output into public/blog
 cd blog
-hugo --minify
+rm -rf blog/public
+hugo --minify --cleanDestinationDir --baseURL "$SITE_URL/blog/"
 cd ..
 cp -r blog/public public/blog
+
+# Fill the origin into static pages (canonical, og:url, og:image, JSON-LD,
+# robots.txt). The blog gets absolute URLs from Hugo's baseURL above.
+python3 - "$SITE_URL" <<'PYEOF'
+import os, sys
+url = sys.argv[1]
+exts = ('.html', '.txt', '.xml', '.json')
+filled = 0
+for root, _dirs, files in os.walk('public'):
+    for fn in files:
+        if not fn.endswith(exts):
+            continue
+        path = os.path.join(root, fn)
+        with open(path, encoding='utf-8', errors='ignore') as f:
+            s = f.read()
+        if '__SITE_URL__' not in s:
+            continue
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(s.replace('__SITE_URL__', url))
+        filled += 1
+print(f'site url filled into {filled} files')
+PYEOF
 
 # Regenerate a complete sitemap (all pages incl. blog posts) with lastmod
 python3 - <<'PYEOF'
 import os, re, subprocess, datetime
 
-BASE = 'https://hello2himel.netlify.app'
+BASE = os.environ['SITE_URL'].rstrip('/')
 PUB = 'public'
 
 def git_date(path):
