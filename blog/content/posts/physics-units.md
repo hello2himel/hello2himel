@@ -4,7 +4,6 @@ date: 2026-12-01T01:18:57+06:00
 author: "Himel Das"
 tags: ["বিজ্ঞান", "পদার্থবিদ্যা", "একক"]
 categories: ["নিউরণের তৃষ্ণা"]
-translationKey: "units-history"
 images: ["/blog/images/units-cover.png"]
 featured: false
 ---

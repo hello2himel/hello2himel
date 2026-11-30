@@ -509,14 +509,16 @@ a {
 .post-content table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.6rem 0;
+  margin: 1.8rem 0;
   font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .post-content th,
 .post-content td {
   text-align: left;
-  padding: 0.4rem 0.6rem;
+  vertical-align: top;
+  padding: 0.45rem 0.6rem;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -762,26 +764,4 @@ a {
   font-size: .82rem;
   line-height: 1.55;
   opacity: .72;
-}
-
-.post-content table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.6rem 0;
-  font-size: .92rem;
-  line-height: 1.5;
-}
-
-.post-content th,
-.post-content td {
-  border: 1px solid var(--border-color);
-  padding: .5rem .65rem;
-  text-align: left;
-  vertical-align: top;
-}
-
-.post-content th {
-  background: var(--card-bg);
-  font-weight: 600;
-  white-space: nowrap;
 }
