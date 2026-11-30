@@ -264,6 +264,107 @@ a {
   margin: 0 0.45rem;
 }
 
+/* Combined feed: articles and rants, visibly different */
+.feed {
+  list-style: none;
+}
+
+.feed-item {
+  padding: 1.8rem 0;
+}
+
+.feed-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+
+.feed-kind [class^="ri-"] {
+  font-size: 1em;
+  margin: 0;
+  vertical-align: 0;
+}
+
+.feed-article {
+  display: block;
+}
+
+.feed-title {
+  margin: 0.45rem 0 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.feed-article:hover .feed-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--card-hover-border);
+}
+
+.feed-summary {
+  margin-bottom: 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  opacity: 0.65;
+}
+
+.feed-meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  opacity: 0.5;
+}
+
+.feed-meta span + span::before {
+  content: '·';
+  margin: 0 0.45rem;
+}
+
+.feed-cta {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  opacity: 0.65;
+}
+
+.feed-article:hover .feed-cta {
+  opacity: 1;
+}
+
+.feed-cta [class^="ri-"] {
+  transition: transform 0.15s;
+}
+
+.feed-article:hover .feed-cta [class^="ri-"] {
+  transform: translateX(3px);
+}
+
+.feed-text {
+  margin: 0.45rem 0 0.55rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.feed-time {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  opacity: 0.4;
+}
+
+.feed-time:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Chapter list used on taxonomy pages */
 .tag-list {
   list-style: none;
