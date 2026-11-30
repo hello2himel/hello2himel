@@ -267,10 +267,21 @@ a {
 /* Combined feed: articles and rants, media shown, no truncation */
 .feed {
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
 }
 
 .feed-item {
-  padding: 2rem 0;
+  padding: 1.4rem 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.feed-item.feed-posts:hover {
+  border-color: var(--card-hover-border);
 }
 
 .feed-article {
@@ -852,10 +863,21 @@ a {
 /* Rants: a feed of short texts */
 .rants {
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .rant {
-  padding: 1.6rem 0;
+  padding: 1.3rem 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+
+.rant:hover {
+  border-color: var(--card-hover-border);
 }
 
 .rant-text {
@@ -975,6 +997,11 @@ a {
 
   .post-title {
     font-size: 1.55rem;
+  }
+
+  .feed-item,
+  .rant {
+    padding: 1.15rem 1.15rem;
   }
 
   .post-nav {
