@@ -4,7 +4,7 @@ date: 2026-10-16T00:00:00+06:00
 author: "Himel Das"
 tags: ["Religion", "Politics"]
 categories: ["Society"]
-summary: "On halal, KFC, and who gets to write the rules."
+summary: "Halal chicken in India, beef before a temple in Bangladesh — the same theatre, and the anger belongs to the radicals, not the faithful."
 originalLang: "bn"
 ---
 
