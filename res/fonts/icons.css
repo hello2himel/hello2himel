@@ -11,9 +11,13 @@
   -webkit-font-smoothing: antialiased;
 }
 .ri-lg { font-size: 1.3333em; line-height: 0.75em; vertical-align: -0.0667em; }
+
 .ri-arrow-left-line:before { content: "\ea60"; }
+.ri-arrow-left-s-line:before { content: "\ea64"; }
 .ri-arrow-right-s-line:before { content: "\ea6e"; }
+.ri-arrow-up-line:before { content: "\ea76"; }
 .ri-bank-line:before { content: "\ea94"; }
+.ri-code-s-slash-line:before { content: "\ebad"; }
 .ri-earth-line:before { content: "\ec7a"; }
 .ri-eye-line:before { content: "\ecb5"; }
 .ri-file-text-line:before { content: "\ed0f"; }
@@ -29,10 +33,11 @@
 .ri-mail-line:before { content: "\eef6"; }
 .ri-menu-2-line:before { content: "\ef32"; }
 .ri-moon-clear-fill:before { content: "\ef6e"; }
+.ri-price-tag-3-line:before { content: "\f023"; }
 .ri-quill-pen-ai-fill:before { content: "\f596"; }
 .ri-quill-pen-ai-line:before { content: "\f597"; }
+.ri-rss-line:before { content: "\f09f"; }
+.ri-search-line:before { content: "\f0d1"; }
 .ri-sun-fill:before { content: "\f1bc"; }
 .ri-telegram-2-fill:before { content: "\f547"; }
 .ri-trophy-line:before { content: "\f22f"; }
-.ri-code-s-slash-line:before { content: "\ebad"; }
-.ri-arrow-up-line:before { content: "\ea76"; }

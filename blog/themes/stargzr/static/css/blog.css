@@ -155,6 +155,26 @@ a {
   opacity: 1;
 }
 
+/* Remix icons: small, inline, always a step quieter than the text */
+[class^="ri-"] {
+  font-size: 0.95em;
+  line-height: 1;
+  vertical-align: -0.08em;
+}
+
+.i-before {
+  margin-right: 0.4em;
+}
+
+.i-after {
+  margin-left: 0.4em;
+}
+
+.theme-toggle [class^="ri-"] {
+  font-size: 1rem;
+  vertical-align: 0;
+}
+
 .rss-toggle,
 .theme-toggle {
   align-self: center;

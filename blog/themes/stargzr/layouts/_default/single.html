@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $bn := eq .Language.Lang "bn" -}}
 <article>
-  <a class="back-link" href="{{ .Site.Home.RelPermalink }}">&larr; {{ if $bn }}সূচিপত্র{{ else }}Contents{{ end }}</a>
+  <a class="back-link" href="{{ .Site.Home.RelPermalink }}"><i class="ri-arrow-left-s-line i-before" aria-hidden="true"></i>{{ if $bn }}সূচিপত্র{{ else }}Contents{{ end }}</a>
 
   <header class="post-header">
     <h1 class="post-title">{{ .Title }}</h1>
@@ -38,8 +38,8 @@
   {{ end }}
 
   <div class="share-row">
-    <button type="button" class="share-btn" id="copy-link-btn">{{ if $bn }}লিংক কপি{{ else }}Copy link{{ end }}</button>
-    <a class="share-btn" href="mailto:?subject={{ .Title | urlquery }}&body={{ .Permalink | urlquery }}">{{ if $bn }}ইমেইল{{ else }}Email{{ end }}</a>
+    <button type="button" class="share-btn" id="copy-link-btn"><i class="ri-link i-before" aria-hidden="true"></i>{{ if $bn }}লিংক কপি{{ else }}Copy link{{ end }}</button>
+    <a class="share-btn" href="mailto:?subject={{ .Title | urlquery }}&body={{ .Permalink | urlquery }}"><i class="ri-mail-line i-before" aria-hidden="true"></i>{{ if $bn }}ইমেইল{{ else }}Email{{ end }}</a>
   </div>
   <script>
   (function() {
@@ -87,10 +87,10 @@
   {{ if .Site.Params.ShowPostNavLinks }}
   <nav class="post-nav" aria-label="{{ if $bn }}পূর্বাপর{{ else }}Previous and next{{ end }}">
     {{ with .PrevInSection }}
-    <a href="{{ .Permalink }}" rel="prev">&larr; {{ .Title }}</a>
+    <a href="{{ .Permalink }}" rel="prev"><i class="ri-arrow-left-line i-before" aria-hidden="true"></i>{{ .Title }}</a>
     {{ end }}
     {{ with .NextInSection }}
-    <a href="{{ .Permalink }}" rel="next">{{ .Title }} &rarr;</a>
+    <a href="{{ .Permalink }}" rel="next">{{ .Title }}<i class="ri-arrow-right-s-line i-after" aria-hidden="true"></i></a>
     {{ end }}
   </nav>
   {{ end }}

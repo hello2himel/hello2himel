@@ -3,11 +3,11 @@
 {{- if gt $p.TotalPages 1 }}
 <nav class="pagination" aria-label="{{ if $bn }}পৃষ্ঠা{{ else }}Pages{{ end }}">
   {{- with $p.Prev }}
-  <a href="{{ .URL }}" rel="prev">&larr; {{ if $bn }}নতুন{{ else }}Newer{{ end }}</a>
+  <a href="{{ .URL }}" rel="prev"><i class="ri-arrow-left-line i-before" aria-hidden="true"></i>{{ if $bn }}নতুন{{ else }}Newer{{ end }}</a>
   {{- else }}<span></span>{{ end }}
   <span class="page-info">{{ partial "num.html" (dict "n" $p.PageNumber "lang" .Language.Lang) }} / {{ partial "num.html" (dict "n" $p.TotalPages "lang" .Language.Lang) }}</span>
   {{- with $p.Next }}
-  <a href="{{ .URL }}" rel="next">{{ if $bn }}আরও{{ else }}Older{{ end }} &rarr;</a>
+  <a href="{{ .URL }}" rel="next">{{ if $bn }}আরও{{ else }}Older{{ end }}<i class="ri-arrow-right-s-line i-after" aria-hidden="true"></i></a>
   {{- else }}<span></span>{{ end }}
 </nav>
 {{- end }}

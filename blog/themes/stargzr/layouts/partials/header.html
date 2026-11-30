@@ -1,12 +1,11 @@
-{{- $bn := eq .Language.Lang "bn" -}}
 <header class="site-header">
   <div class="site-title">
     <a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.author }}</a>
-    <span class="site-kicker">{{ if $bn }}লেখা{{ else }}Writing{{ end }}</span>
+    <span class="site-kicker">Blog</span>
   </div>
-  <nav class="site-nav" aria-label="{{ if $bn }}পাঠ{{ else }}Reading{{ end }}">
-    <a href="{{ "tags/" | relLangURL }}">{{ if $bn }}বিষয়{{ else }}Topics{{ end }}</a>
-    <a href="{{ "search/" | relLangURL }}">{{ if $bn }}খোঁজ{{ else }}Search{{ end }}</a>
-    <button class="theme-toggle" id="theme-toggle" title="{{ if $bn }}আলো/অাঁধার{{ else }}Light or dark{{ end }}" aria-label="{{ if $bn }}আলো/অাঁধার{{ else }}Light or dark{{ end }}" aria-pressed="false">☾</button>
+  <nav class="site-nav" aria-label="Reading">
+    <a href="{{ "tags/" | relURL }}"><i class="ri-price-tag-3-line i-before" aria-hidden="true"></i>Topics</a>
+    <a href="{{ "search/" | relURL }}"><i class="ri-search-line i-before" aria-hidden="true"></i>Search</a>
+    <button class="theme-toggle" id="theme-toggle" title="Light or dark" aria-label="Light or dark" aria-pressed="false"><i class="ri-sun-fill" id="theme-icon" aria-hidden="true"></i></button>
   </nav>
 </header>
