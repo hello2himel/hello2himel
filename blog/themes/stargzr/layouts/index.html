@@ -10,20 +10,29 @@
   {{ range $paginator.Pages }}
   <li class="feed-item feed-{{ .Type }}">
     {{ if eq .Type "posts" }}
+    {{ $cover := "" }}
+    {{ with findRE `(?is)<img[^>]*\bsrc="([^"]+)"` .Content 1 }}
+      {{ $cover = replaceRE `(?is)^.*?\bsrc="([^"]+)".*$` "$1" (index . 0) }}
+    {{ end }}
     <a class="feed-article" href="{{ .Permalink }}">
-      <span class="feed-kind"><i class="ri-file-text-line" aria-hidden="true"></i>Article</span>
+      {{ with $cover }}<img class="feed-image" src="{{ . }}" alt="" loading="lazy">{{ end }}
       <h2 class="feed-title">{{ .Title }}</h2>
       {{ with .Params.summary }}<p class="feed-summary">{{ . }}</p>{{ end }}
       <p class="feed-meta">
+        <span class="feed-kind"><i class="ri-file-text-line" aria-hidden="true"></i>Article</span>
         <span>{{ partial "date.html" . }}</span>
         <span>{{ partial "readingtime.html" . }}</span>
       </p>
       <span class="feed-cta">Read article<i class="ri-arrow-right-s-line i-after" aria-hidden="true"></i></span>
     </a>
     {{ else }}
-    <span class="feed-kind"><i class="ri-chat-3-line" aria-hidden="true"></i>Rant</span>
-    <p class="feed-text">{{ .Plain | truncate 320 }}</p>
-    <a class="feed-time" href="{{ .Permalink }}"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 2, 2006 · 3:04 PM" }}</time></a>
+    <div class="feed-article">
+      <div class="feed-text">{{ .Content }}</div>
+      <p class="feed-meta">
+        <span class="feed-kind"><i class="ri-chat-3-line" aria-hidden="true"></i>Rant</span>
+        <a class="feed-time" href="{{ .Permalink }}"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 2, 2006 · 3:04 PM" }}</time></a>
+      </p>
+    </div>
     {{ end }}
   </li>
   {{ end }}

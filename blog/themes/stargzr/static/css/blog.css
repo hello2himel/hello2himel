@@ -264,37 +264,31 @@ a {
   margin: 0 0.45rem;
 }
 
-/* Combined feed: articles and rants, visibly different */
+/* Combined feed: articles and rants, media shown, no truncation */
 .feed {
   list-style: none;
 }
 
 .feed-item {
-  padding: 1.8rem 0;
-}
-
-.feed-kind {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.45;
-}
-
-.feed-kind [class^="ri-"] {
-  font-size: 1em;
-  margin: 0;
-  vertical-align: 0;
+  padding: 2rem 0;
 }
 
 .feed-article {
   display: block;
 }
 
+.feed-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  height: auto;
+  margin: 0 auto 1.1rem;
+  border-radius: 6px;
+}
+
 .feed-title {
-  margin: 0.45rem 0 0.4rem;
+  margin: 0 0 0.4rem;
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.35;
@@ -309,30 +303,110 @@ a {
 }
 
 .feed-summary {
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.6rem;
   font-size: 0.95rem;
   line-height: 1.65;
   opacity: 0.65;
 }
 
+.feed-text {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.feed-text p {
+  margin-bottom: 0.7rem;
+}
+
+.feed-text p:last-child {
+  margin-bottom: 0;
+}
+
+.feed-text .post-figure {
+  margin: 1rem 0 0;
+}
+
+.feed-text img {
+  width: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.feed-text video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 68vh;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+  background: #000;
+}
+
+.feed-text .figure-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  border-radius: 6px;
+}
+
+.feed-text .figure-scroll img {
+  max-height: none;
+  width: 100%;
+  border-radius: 0;
+}
+
 .feed-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.45rem;
+  margin-top: 0.75rem;
   font-size: 0.75rem;
   letter-spacing: 0.03em;
   opacity: 0.5;
 }
 
-.feed-meta span + span::before {
+.feed-meta > * + *::before {
   content: '·';
-  margin: 0 0.45rem;
+  margin-right: 0.45rem;
+}
+
+.feed-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+
+.feed-kind [class^="ri-"] {
+  font-size: 1em;
+  margin: 0;
+  vertical-align: 0;
+}
+
+.feed-time {
+  opacity: 0.85;
+}
+
+.feed-time:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .feed-cta {
   display: inline-flex;
   align-items: center;
-  margin-top: 0.75rem;
-  font-size: 0.8rem;
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
   letter-spacing: 0.02em;
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
 .feed-article:hover .feed-cta {
@@ -345,24 +419,6 @@ a {
 
 .feed-article:hover .feed-cta [class^="ri-"] {
   transform: translateX(3px);
-}
-
-.feed-text {
-  margin: 0.45rem 0 0.55rem;
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
-.feed-time {
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-  opacity: 0.4;
-}
-
-.feed-time:hover {
-  opacity: 1;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* Chapter list used on taxonomy pages */
