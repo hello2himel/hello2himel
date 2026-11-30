@@ -37,5 +37,10 @@ defaultContentLanguage = 'en'
     name = "github"
     url = "https://github.com/hello2himel"
 
+[markup.goldmark.renderer]
+  # Post bodies are stored as paragraphs with explicit line breaks, taken
+  # verbatim from the channel export.
+  unsafe = true
+
 [outputs]
   home = ["HTML", "RSS", "JSON"]

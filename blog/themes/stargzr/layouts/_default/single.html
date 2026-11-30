@@ -13,7 +13,7 @@
   </header>
 
 
-  {{ if and .Site.Params.ShowToc .TableOfContents }}
+  {{ if and .Site.Params.ShowToc .TableOfContents (findRE `<h[2-6]` .Content 1) }}
   <details class="toc" {{ if .Site.Params.TocOpen }}open{{ end }}>
     <summary>{{ if $bn }}এই লেখায়{{ else }}In this piece{{ end }}</summary>
     {{ .TableOfContents }}
