@@ -8,6 +8,8 @@ summary: "Why the first n odd numbers add up to n squared, and what that explain
 originalLang: "bn"
 ---
 
+<figure class="post-figure"><img src="/blog/media/eureka/image-1.jpg" alt="" loading="lazy"></figure>
+
 <p>এযাবৎ আমার কেমিস্ট্রি শেখার যাত্রাটা মসৃণ ছিলোনা কখনোই। ফান্ডামেন্টালকে প্রশ্ন করার সুযোগ খুব কমই পেয়েছি। বিক্রিয়াগুলোকে, তত্ত্বগুলোকে, 'এক্সেপশান'গুলোকে, taken for granted নিতে হয়েছে। একটা কক্ষপথে ইলেকট্রনের সর্বোচ্চ ধারণক্ষমতা 2n² ই কেন হবে? 3n³ কেন নয়? n! কেন নয়? কোনো বিক্রিয়ায় উৎপাদ হিসাবে এই যৌগগুলোই কেন পাচ্ছি? বুকে পাথর চাপা দিয়ে হলেও মেমোরাইজ করেছি।</p>
 
 <p>----</p>

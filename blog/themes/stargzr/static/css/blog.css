@@ -547,6 +547,42 @@ a {
   opacity: 0.7;
 }
 
+/* Attachments: figures, video, long screenshots */
+.post-figure {
+  margin: 0 0 2rem;
+}
+
+.post-content .post-figure img,
+.rant-text .post-figure img {
+  margin: 0;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.post-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #000;
+}
+
+.figure-scroll {
+  max-height: 70vh;
+  overflow-y: auto;
+  border-radius: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.figure-scroll img {
+  border-radius: 0;
+  display: block;
+}
+
+.rant-text .post-figure {
+  margin: 0.9rem 0 0;
+}
+
 /* Code copy control, quiet */
 .code-wrap {
   position: relative;

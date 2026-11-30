@@ -8,6 +8,9 @@ summary: "Relativity, time dilation, and the twin paradox, at three in the morni
 originalLang: "bn"
 ---
 
+<figure class="post-figure"><img src="/blog/media/late-night-intuition/image-1.jpg" alt="" loading="lazy"></figure>
+<figure class="post-figure"><img src="/blog/media/late-night-intuition/image-2.jpg" alt="" loading="lazy"></figure>
+
 <p>আমি আনকোড়া একজন মানুষ। ফিজিক্স ভালোবাসি বটে, তবে এর কিছুই বুঝিনা। পপ সায়েন্সে আটকে আছি। রাত-বিরাতে কোয়ান্টাম দুনিয়া, 'Extra-dimensional দুনিয়া' ইত্যাদি নিয়ে চিন্তা মাথায় আসে, ঘুমাতে পারিনা। মাঝেসাঝে কেলভিন স্কেলের নেগেটিভ সাইডে চলে গিয়ে ঋণাত্মক আয়তনযুক্ত অসাধ্য সাধন করতে মন চায়।</p>
 
 <p>যাইহোক, আজ সন্ধ্যায় রিলেটিভিটি নিয়ে কিছু কন্টেন্ট কনজিউম করা হয়েছে। ভাবতেই অবাক লাগে, যতবার ভাবি, ততোবারই, আমার বেগ বাড়ালে, স্বয়ং সময়ই আমার জন্য 'ধীরে' চলা শুরু করবে!!!<br>এই ফেনোমেনা কেন ঘটে? কীভাবে ঘটে? Claude এর সাথে কথা হচ্ছিলো এ নিয়ে।</p>
