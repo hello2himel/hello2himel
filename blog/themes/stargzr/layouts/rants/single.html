@@ -1,0 +1,7 @@
+{{ define "main" }}
+<article class="rant-single">
+  <div class="rant-text">{{ .Content }}</div>
+  <p class="rant-meta"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 2, 2006 · 3:04 PM" }}</time></p>
+  <a class="back-link" href="{{ "rants/" | relURL }}"><i class="ri-arrow-left-s-line i-before" aria-hidden="true"></i>Rants</a>
+</article>
+{{ end }}

@@ -656,6 +656,56 @@ a {
   margin-top: 3.5rem;
 }
 
+/* Rants: a feed of short texts */
+.rants {
+  list-style: none;
+}
+
+.rant {
+  padding: 1.6rem 0;
+}
+
+.rant-text {
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.rant-text p {
+  margin-bottom: 0.7rem;
+}
+
+.rant-text p:last-child {
+  margin-bottom: 0;
+}
+
+.rant-meta {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  opacity: 0.4;
+}
+
+.rant-meta:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rant-single .rant-text {
+  margin-top: 2.5rem;
+  font-size: 1.1rem;
+}
+
+.rant-single .rant-meta {
+  margin-top: 2rem;
+}
+
+.rant-single .back-link {
+  display: block;
+  margin-top: 1.5rem;
+}
+
 /* Search */
 .search-input {
   width: 100%;

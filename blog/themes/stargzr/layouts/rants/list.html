@@ -1,0 +1,19 @@
+{{ define "main" }}
+<h1 class="section-title">{{ .Title }}</h1>
+{{ with .Content }}<div class="home-intro">{{ . }}</div>{{ end }}
+
+{{ $rants := .Pages.ByDate.Reverse }}
+{{ if $rants }}
+{{ $paginator := .Paginate $rants 20 }}
+<ul class="rants">
+  {{ range $paginator.Pages }}
+  <li class="rant">
+    <div class="rant-text">{{ .Content }}</div>
+    <a class="rant-meta" href="{{ .Permalink }}"><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 2, 2006 · 3:04 PM" }}</time></a>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}
+
+{{ partial "pagination.html" . }}
+{{ end }}
