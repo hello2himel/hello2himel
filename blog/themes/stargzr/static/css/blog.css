@@ -661,6 +661,16 @@ a {
   font-size: 1.35rem;
 }
 
+/* Short rule above each section heading */
+.post-content h2::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-bottom: 0.95rem;
+  background: var(--card-hover-border);
+}
+
 .post-content h3 {
   font-size: 1.15rem;
 }
