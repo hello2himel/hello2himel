@@ -104,6 +104,23 @@ a {
   transform-origin: left;
 }
 
+/* Dark mode: light-on-dark flattens stroke weight, so emphasis is carried
+   by luminance as well. Body stays on --text-color; headings and bold go
+   a step brighter so they read as different, not just heavier. */
+[data-theme="dark"] .post-title,
+[data-theme="dark"] .post-content h2,
+[data-theme="dark"] .post-content h3,
+[data-theme="dark"] .post-content h4,
+[data-theme="dark"] .post-content h5,
+[data-theme="dark"] .post-content h6,
+[data-theme="dark"] .post-content strong,
+[data-theme="dark"] .post-content b,
+[data-theme="dark"] .feed-title,
+[data-theme="dark"] .rant-text strong,
+[data-theme="dark"] .feed-text strong {
+  color: #fbf7ee;
+}
+
 /* The page */
 .container {
   max-width: 41rem;
