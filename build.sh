@@ -4,6 +4,7 @@ set -euo pipefail
 # Public origin, in one place. Netlify injects URL (production) and
 # DEPLOY_PRIME_URL (previews); the literal is only a local-build fallback.
 SITE_URL="${URL:-${DEPLOY_PRIME_URL:-https://hello2himel.netlify.app}}"
+SITE_URL="${SITE_URL%/}"
 export SITE_URL
 # Clean previous output so failed builds never leave stale files
 rm -rf public
@@ -12,6 +13,9 @@ mkdir -p public
 # Copy portfolio files to public
 cp -r css js res *.html public/
 cp -f robots.txt favicon.ico public/ 2>/dev/null || true
+
+# Render portfolio content before publishing so crawlers and no-JS readers get it.
+python3 scripts/render_portfolio.py
 
 # Build Hugo blog and copy output into public/blog
 cd blog
@@ -62,7 +66,11 @@ def git_date(path):
 def lastmod(public_path, url):
     cands = []
     rel = os.path.relpath(public_path, PUB)
-    if rel in ('index.html', 'donate.html', 'cv.html', 'robots.txt'):
+    if rel == 'index.html':
+        # Profile edits live in data.json; never use the rebuild time as freshness.
+        dates = [git_date(p) for p in ('index.html', 'res/data.json', 'scripts/render_portfolio.py')]
+        return max((d for d in dates if d), default=None)
+    if rel in ('donate.html', 'cv.html', 'robots.txt'):
         cands.append(rel)
     m = re.match(r'blog/posts/([^/]+)/', rel)
     if m:
@@ -86,7 +94,9 @@ for root, _dirs, files in os.walk(PUB):
         rel = os.path.relpath(full, PUB).replace(os.sep, '/')
         if fn == '404.html':
             continue
-        if rel.endswith('/index.html'):
+        if rel == 'index.html':
+            loc = BASE + '/'
+        elif rel.endswith('/index.html'):
             loc = BASE + '/' + rel[:-len('index.html')]
         else:
             loc = BASE + '/' + rel
@@ -98,7 +108,7 @@ urls.sort()
 lines = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for loc, lm in urls:
-    lines += ['  <url>', f'    <loc>{loc}</loc>', f'    <lastmod>{lm}</lastmod>', '  </url>']
+    lines += ['  <url>', f'    <loc>{loc}</loc>', *([f'    <lastmod>{lm}</lastmod>'] if lm else []), '  </url>']
 lines.append('</urlset>')
 with open(os.path.join(PUB, 'sitemap.xml'), 'w') as f:
     f.write('\n'.join(lines) + '\n')
@@ -163,3 +173,6 @@ for cssfile in glob.glob(f'{PUB}/**/*.css', recursive=True):
         csscount += 1
 print(f'rewrote font paths in {csscount} css files')
 PYEOF
+
+# Fail the deployment if portfolio content or discovery metadata regresses.
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_portfolio.py

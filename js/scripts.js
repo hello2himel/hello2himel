@@ -54,6 +54,12 @@ function renderAllContent(data) {
 // Function to load and render portfolio data (index only)
 async function loadPortfolioData() {
   if (!document.querySelector('#projects .projects-grid')) return;
+  // Production HTML already contains the exact portfolio data from this build.
+  // Keep it readable even when JavaScript or the data endpoint is unavailable.
+  if (document.querySelector('[data-portfolio-rendered]')) {
+    initReveals();
+    return;
+  }
   setLoadingState(true);
   try {
     const response = await fetch('/res/data.json');

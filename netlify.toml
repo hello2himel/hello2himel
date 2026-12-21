@@ -5,6 +5,13 @@
 [build.environment]
   HUGO_VERSION = "0.123.7"
 
+# Consolidate the portfolio homepage under its canonical URL.
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
 # Old per-language URLs still in the wild: send them to the single-language site.
 [[redirects]]
   from = "/blog/en/*"
