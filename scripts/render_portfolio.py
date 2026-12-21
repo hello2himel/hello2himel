@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the existing portfolio data into production HTML (stdlib only).
 
-Keep card markup aligned with js/scripts.js, the direct-source preview fallback.
+Keep card markup aligned with js/portfolio-preview.js, the direct-source preview fallback.
 No data, wording, styles, or blog pages are modified by this step.
 """
 import html
@@ -130,6 +130,7 @@ def render(data, template):
     template = template.replace('__PROFILE_DESCRIPTION__', esc(description))
     template = template.replace('<h1>Himel Das</h1>', f'<h1>{esc(profile["name"])}</h1>')
     template = re.sub(r'  <noscript>.*?</noscript>\n', '', template)
+    template = template.replace('  <script src="/js/portfolio-preview.js" defer></script>\n', '')
     return template.replace('id="main-content"', 'id="main-content" data-portfolio-rendered="true"', 1)
 
 

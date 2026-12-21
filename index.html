@@ -32,7 +32,15 @@ __PROFILE_SCHEMA__
   </script>
   <link rel="alternate" type="application/rss+xml" title="Himel Das | Blog" href="__SITE_URL__/blog/index.xml" />
   <title>Himel Das | Astrophysics &amp; Open-Source Projects</title>
-  <link href="/res/fonts/icons.css" rel="stylesheet">
+  <script>
+    // Set the saved/system theme before the first paint, avoiding a color flash.
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (_) {}
+  </script>
+  <link rel="preload" href="/res/fonts/remixicon-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/res/fonts/portfolio-icons.css" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 
@@ -62,8 +70,8 @@ __PROFILE_SCHEMA__
     <div class="profile-section" id="top">
       <div class="profile-img-container">
         <picture>
-          <source srcset="/res/himel_portfolio_profile.webp" type="image/webp">
-          <img src="/res/himel_portfolio_profile.png" alt="Portrait of Himel Das" class="profile-img" loading="eager" fetchpriority="high" width="168" height="168">
+          <source srcset="/res/portrait-168.webp 168w, /res/portrait-256.webp 256w, /res/portrait-336.webp 336w, /res/portrait-504.webp 504w" sizes="(min-width: 700px) and (max-height: 500px) 96px, (max-width: 768px) 128px, 168px" type="image/webp">
+          <img src="/res/portrait-336.jpg" alt="Portrait of Himel Das" class="profile-img" loading="eager" fetchpriority="high" width="168" height="168">
         </picture>
       </div>
       <div class="profile-text">
@@ -116,7 +124,8 @@ __PROFILE_SCHEMA__
       <p>&copy; 2026 Himel Das - Bogura, Bangladesh · Last updated October 2026</p>
     </footer>
   </main>
-  <script src="/js/scripts.js"></script>
+  <script src="/js/portfolio-preview.js" defer></script>
+  <script src="/js/scripts.js" defer></script>
 </body>
 
 </html>
