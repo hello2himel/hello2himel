@@ -1,5 +1,6 @@
 """Regression checks for the production portfolio. Run after ./build.sh."""
 import copy
+import gzip
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -80,6 +81,33 @@ class PortfolioTests(unittest.TestCase):
         for bot in ('Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot'):
             self.assertTrue(robots.can_fetch(bot, self.canonical))
         self.assertIn(self.canonical + 'sitemap.xml', robots.site_maps())
+
+    def test_fast_loading_assets_and_budgets(self):
+        links = [a for t, a in self.page.tags if t == 'link']
+        self.assertFalse(any(a.get('rel') == 'stylesheet' for a in links))
+        font = next(a for a in links if a.get('as') == 'font')
+        self.assertEqual(font['type'], 'font/woff2')
+        self.assertIn('crossorigin', font)
+        self.assertIn(font['href'], self.source.split('<style>', 1)[1])
+        self.assertLess((ROOT / 'public' / font['href'].lstrip('/')).stat().st_size, 5000)
+        scripts = [a for t, a in self.page.tags if t == 'script' and 'src' in a]
+        self.assertEqual(len(scripts), 1)
+        self.assertIn('defer', scripts[0])
+        runtime = (ROOT / 'public' / scripts[0]['src'].lstrip('/')).read_bytes()
+        self.assertNotIn(b'function renderProjects', runtime)
+        self.assertLess(len(gzip.compress(runtime)), 4000)
+        self.assertLess(len(gzip.compress(self.source.encode())), 12000)
+        source = next(a for t, a in self.page.tags if t == 'source')
+        for candidate in source['srcset'].split(','):
+            path, width = candidate.split()
+            self.assertRegex(path, r'/res/portrait-\d+\.[a-f0-9]{8}\.webp')
+            image = ROOT / 'public' / path.lstrip('/')
+            self.assertTrue(image.is_file())
+            self.assertLess(image.stat().st_size, 16000)
+        image = next(a for t, a in self.page.tags if a.get('class') == 'profile-img')
+        self.assertEqual(image['fetchpriority'], 'high')
+        self.assertEqual(image['loading'], 'eager')
+        self.assertLess((ROOT / 'public' / image['src'].lstrip('/')).stat().st_size, 20000)
 
     def test_rendering_escapes_text_and_rejects_missing_markers(self):
         template = (ROOT / 'index.html').read_text()

@@ -118,11 +118,13 @@ PYEOF
 # Fingerprint cacheable assets (css/js/fonts) so browsers never go stale.
 # Content hash in filename -> safe to serve immutable. Rewrites refs in built HTML.
 python3 - <<'PYEOF'
-import glob, hashlib, os
+import glob, hashlib, os, re
 
 PUB = 'public'
 targets = (glob.glob(f'{PUB}/css/*.css') + glob.glob(f'{PUB}/js/*.js')
            + glob.glob(f'{PUB}/res/fonts/*.css') + glob.glob(f'{PUB}/res/fonts/*.ttf')
+           + glob.glob(f'{PUB}/res/fonts/*.woff2')
+           + glob.glob(f'{PUB}/res/portrait-*.*')
            + glob.glob(f'{PUB}/blog/css/*.css'))
 mapping = {}
 for path in targets:
@@ -140,6 +142,8 @@ for html in glob.glob(f'{PUB}/**/*.html', recursive=True):
         s = f.read()
     orig = s
     for old, new in mapping.items():
+        # Also rewrite responsive image candidates (srcset) and preload URLs.
+        s = re.sub(re.escape(old) + r'(?=[\s,\"\'])', lambda _: new, s)
         bare = old.lstrip('/')
         for pat, rep in [(f'href="{old}"', f'href="{new}"'),
                          (f"href='{old}'", f"href='{new}'"),
@@ -173,6 +177,9 @@ for cssfile in glob.glob(f'{PUB}/**/*.css', recursive=True):
         csscount += 1
 print(f'rewrote font paths in {csscount} css files')
 PYEOF
+
+# Inline the small portfolio styles after fingerprinting their font references.
+python3 scripts/optimize_portfolio.py
 
 # Fail the deployment if portfolio content or discovery metadata regresses.
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_portfolio.py

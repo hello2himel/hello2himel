@@ -62,3 +62,9 @@
   for = "/blog/css/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Responsive portrait variants have content hashes in their published filenames.
+[[headers]]
+  for = "/res/portrait-*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
